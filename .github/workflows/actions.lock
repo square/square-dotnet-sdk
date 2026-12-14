@@ -10,6 +10,9 @@ workflows:
     '.github/workflows/legacy.yml':
         - 'actions/checkout@v4.4.0'
         - 'actions/setup-dotnet@v4.3.1'
+    '.github/workflows/verify-actions-lock.yml':
+        - 'actions/checkout@v4.4.0'
+        - 'github/gh-actions-lock@verify/v0.5.1'
 dependencies:
     'actions/checkout@v4.4.0':
         ref: 'v4.4.0'
@@ -21,6 +24,11 @@ dependencies:
         commit: 'sha1-67a3573c9a986a3f9c594539f4ab511d57bb3ce9'
         owner_id: 44036562
         repo_id: 192625306
+    'github/gh-actions-lock@verify/v0.5.1':
+        ref: 'verify/v0.5.1'
+        commit: 'sha1-5fa07d19c267d19e29f4341f10fdf7f516375038'
+        owner_id: 9919
+        repo_id: 1217640442
     'nuget/login@v1.2.0':
         ref: 'v1.2.0'
         commit: 'sha1-8d196754b4036150537f80ac539e15c2f1028841'
