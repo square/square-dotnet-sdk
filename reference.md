@@ -229,7 +229,7 @@ await client.OAuth.AuthorizeAsync();
 </details>
 
 ## V1Transactions
-<details><summary><code>client.V1Transactions.<a href="/src/Square/V1Transactions/V1TransactionsClient.cs">V1ListOrdersAsync</a>(V1ListOrdersRequest { ... }) -> IEnumerable&lt;V1Order&gt;</code></summary>
+<details><summary><code>client.V1Transactions.<a href="/src/Square/V1Transactions/V1TransactionsClient.cs">V1ListOrdersAsync</a>(V1ListOrdersRequest { ... }) -> IEnumerable<V1Order></code></summary>
 <dl>
 <dd>
 
@@ -477,7 +477,7 @@ await client.ApplePay.RegisterDomainAsync(new RegisterDomainRequest { DomainName
 </details>
 
 ## BankAccounts
-<details><summary><code>client.BankAccounts.<a href="/src/Square/BankAccounts/BankAccountsClient.cs">ListAsync</a>(ListBankAccountsRequest { ... }) -> Pager&lt;BankAccount&gt;</code></summary>
+<details><summary><code>client.BankAccounts.<a href="/src/Square/BankAccounts/BankAccountsClient.cs">ListAsync</a>(ListBankAccountsRequest { ... }) -> Pager<BankAccount></code></summary>
 <dl>
 <dd>
 
@@ -769,7 +769,7 @@ await client.BankAccounts.DisableBankAccountAsync(
 </details>
 
 ## Bookings
-<details><summary><code>client.Bookings.<a href="/src/Square/Bookings/BookingsClient.cs">ListAsync</a>(ListBookingsRequest { ... }) -> Pager&lt;Booking&gt;</code></summary>
+<details><summary><code>client.Bookings.<a href="/src/Square/Bookings/BookingsClient.cs">ListAsync</a>(ListBookingsRequest { ... }) -> Pager<Booking></code></summary>
 <dl>
 <dd>
 
@@ -1362,7 +1362,7 @@ await client.Bookings.CancelAsync(new CancelBookingRequest { BookingId = "bookin
 </details>
 
 ## Cards
-<details><summary><code>client.Cards.<a href="/src/Square/Cards/CardsClient.cs">ListAsync</a>(ListCardsRequest { ... }) -> Pager&lt;Card&gt;</code></summary>
+<details><summary><code>client.Cards.<a href="/src/Square/Cards/CardsClient.cs">ListAsync</a>(ListCardsRequest { ... }) -> Pager<Card></code></summary>
 <dl>
 <dd>
 
@@ -1880,7 +1880,7 @@ await client.Catalog.InfoAsync();
 </dl>
 </details>
 
-<details><summary><code>client.Catalog.<a href="/src/Square/Catalog/CatalogClient.cs">ListAsync</a>(ListCatalogRequest { ... }) -> Pager&lt;CatalogObject&gt;</code></summary>
+<details><summary><code>client.Catalog.<a href="/src/Square/Catalog/CatalogClient.cs">ListAsync</a>(ListCatalogRequest { ... }) -> Pager<CatalogObject></code></summary>
 <dl>
 <dd>
 
@@ -2260,7 +2260,7 @@ await client.Catalog.UpdateItemTaxesAsync(
 </details>
 
 ## Channels
-<details><summary><code>client.Channels.<a href="/src/Square/Channels/ChannelsClient.cs">ListAsync</a>(ListChannelsRequest { ... }) -> Pager&lt;Channel&gt;</code></summary>
+<details><summary><code>client.Channels.<a href="/src/Square/Channels/ChannelsClient.cs">ListAsync</a>(ListChannelsRequest { ... }) -> Pager<Channel></code></summary>
 <dl>
 <dd>
 
@@ -2437,7 +2437,7 @@ await client.Channels.GetAsync(new GetChannelsRequest { ChannelId = "channel_id"
 </details>
 
 ## Customers
-<details><summary><code>client.Customers.<a href="/src/Square/Customers/CustomersClient.cs">ListAsync</a>(ListCustomersRequest { ... }) -> Pager&lt;Customer&gt;</code></summary>
+<details><summary><code>client.Customers.<a href="/src/Square/Customers/CustomersClient.cs">ListAsync</a>(ListCustomersRequest { ... }) -> Pager<Customer></code></summary>
 <dl>
 <dd>
 
@@ -3182,7 +3182,7 @@ await client.Customers.DeleteAsync(
 </details>
 
 ## Devices
-<details><summary><code>client.Devices.<a href="/src/Square/Devices/DevicesClient.cs">ListAsync</a>(ListDevicesRequest { ... }) -> Pager&lt;Device&gt;</code></summary>
+<details><summary><code>client.Devices.<a href="/src/Square/Devices/DevicesClient.cs">ListAsync</a>(ListDevicesRequest { ... }) -> Pager<Device></code></summary>
 <dl>
 <dd>
 
@@ -3194,8 +3194,13 @@ await client.Customers.DeleteAsync(
 <dl>
 <dd>
 
-List devices associated with the merchant. Currently, only Terminal API
-devices are supported.
+Lists POS devices associated with the merchant. With Square API version
+2026-12-16 or later, results include Android, iOS, Square Register, Square Terminal,
+Square Handheld, Kiosk, and Solo Station devices, regardless of the running application.
+Peripheral devices are excluded. A location filter matches a host's active application
+session location, so hosts without a matching active application session are omitted from
+location-filtered results. Earlier API versions return only Square Terminal
+and Square Handheld devices running Terminal API.
 </dd>
 </dl>
 </dd>
@@ -3300,7 +3305,7 @@ await client.Devices.GetAsync(new GetDevicesRequest { DeviceId = "device_id" });
 </details>
 
 ## Disputes
-<details><summary><code>client.Disputes.<a href="/src/Square/Disputes/DisputesClient.cs">ListAsync</a>(ListDisputesRequest { ... }) -> Pager&lt;Dispute&gt;</code></summary>
+<details><summary><code>client.Disputes.<a href="/src/Square/Disputes/DisputesClient.cs">ListAsync</a>(ListDisputesRequest { ... }) -> Pager<Dispute></code></summary>
 <dl>
 <dd>
 
@@ -3655,7 +3660,7 @@ await client.Disputes.SubmitEvidenceAsync(
 </details>
 
 ## Employees
-<details><summary><code>client.Employees.<a href="/src/Square/Employees/EmployeesClient.cs">ListAsync</a>(ListEmployeesRequest { ... }) -> Pager&lt;Employee&gt;</code></summary>
+<details><summary><code>client.Employees.<a href="/src/Square/Employees/EmployeesClient.cs">ListAsync</a>(ListEmployeesRequest { ... }) -> Pager<Employee></code></summary>
 <dl>
 <dd>
 
@@ -3963,7 +3968,7 @@ await client.Events.ListEventTypesAsync(
 </details>
 
 ## GiftCards
-<details><summary><code>client.GiftCards.<a href="/src/Square/GiftCards/GiftCardsClient.cs">ListAsync</a>(ListGiftCardsRequest { ... }) -> Pager&lt;GiftCard&gt;</code></summary>
+<details><summary><code>client.GiftCards.<a href="/src/Square/GiftCards/GiftCardsClient.cs">ListAsync</a>(ListGiftCardsRequest { ... }) -> Pager<GiftCard></code></summary>
 <dl>
 <dd>
 
@@ -5224,7 +5229,7 @@ await client.Inventory.BatchCreateChangesAsync(
 </dl>
 </details>
 
-<details><summary><code>client.Inventory.<a href="/src/Square/Inventory/InventoryClient.cs">BatchGetChangesAsync</a>(BatchRetrieveInventoryChangesRequest { ... }) -> Pager&lt;InventoryChange&gt;</code></summary>
+<details><summary><code>client.Inventory.<a href="/src/Square/Inventory/InventoryClient.cs">BatchGetChangesAsync</a>(BatchRetrieveInventoryChangesRequest { ... }) -> Pager<InventoryChange></code></summary>
 <dl>
 <dd>
 
@@ -5295,7 +5300,7 @@ await client.Inventory.BatchGetChangesAsync(
 </dl>
 </details>
 
-<details><summary><code>client.Inventory.<a href="/src/Square/Inventory/InventoryClient.cs">BatchGetCountsAsync</a>(BatchGetInventoryCountsRequest { ... }) -> Pager&lt;InventoryCount&gt;</code></summary>
+<details><summary><code>client.Inventory.<a href="/src/Square/Inventory/InventoryClient.cs">BatchGetCountsAsync</a>(BatchGetInventoryCountsRequest { ... }) -> Pager<InventoryCount></code></summary>
 <dl>
 <dd>
 
@@ -5480,7 +5485,7 @@ await client.Inventory.GetPhysicalCountAsync(
 </dl>
 </details>
 
-<details><summary><code>client.Inventory.<a href="/src/Square/Inventory/InventoryClient.cs">GetAsync</a>(GetInventoryRequest { ... }) -> Pager&lt;InventoryCount&gt;</code></summary>
+<details><summary><code>client.Inventory.<a href="/src/Square/Inventory/InventoryClient.cs">GetAsync</a>(GetInventoryRequest { ... }) -> Pager<InventoryCount></code></summary>
 <dl>
 <dd>
 
@@ -5544,7 +5549,7 @@ await client.Inventory.GetAsync(
 </dl>
 </details>
 
-<details><summary><code>client.Inventory.<a href="/src/Square/Inventory/InventoryClient.cs">ChangesAsync</a>(ChangesInventoryRequest { ... }) -> Pager&lt;InventoryChange&gt;</code></summary>
+<details><summary><code>client.Inventory.<a href="/src/Square/Inventory/InventoryClient.cs">ChangesAsync</a>(ChangesInventoryRequest { ... }) -> Pager<InventoryChange></code></summary>
 <dl>
 <dd>
 
@@ -5618,7 +5623,7 @@ await client.Inventory.ChangesAsync(
 </details>
 
 ## Invoices
-<details><summary><code>client.Invoices.<a href="/src/Square/Invoices/InvoicesClient.cs">ListAsync</a>(ListInvoicesRequest { ... }) -> Pager&lt;Invoice&gt;</code></summary>
+<details><summary><code>client.Invoices.<a href="/src/Square/Invoices/InvoicesClient.cs">ListAsync</a>(ListInvoicesRequest { ... }) -> Pager<Invoice></code></summary>
 <dl>
 <dd>
 
@@ -7612,7 +7617,7 @@ await client.Loyalty.SearchEventsAsync(
 </details>
 
 ## Merchants
-<details><summary><code>client.Merchants.<a href="/src/Square/Merchants/MerchantsClient.cs">ListAsync</a>(ListMerchantsRequest { ... }) -> Pager&lt;Merchant&gt;</code></summary>
+<details><summary><code>client.Merchants.<a href="/src/Square/Merchants/MerchantsClient.cs">ListAsync</a>(ListMerchantsRequest { ... }) -> Pager<Merchant></code></summary>
 <dl>
 <dd>
 
@@ -8605,7 +8610,7 @@ await client.Orders.PayAsync(
 </details>
 
 ## Payments
-<details><summary><code>client.Payments.<a href="/src/Square/Payments/PaymentsClient.cs">ListAsync</a>(ListPaymentsRequest { ... }) -> Pager&lt;Payment&gt;</code></summary>
+<details><summary><code>client.Payments.<a href="/src/Square/Payments/PaymentsClient.cs">ListAsync</a>(ListPaymentsRequest { ... }) -> Pager<Payment></code></summary>
 <dl>
 <dd>
 
@@ -9060,7 +9065,7 @@ await client.Payments.CompleteAsync(new CompletePaymentRequest { PaymentId = "pa
 </details>
 
 ## Payouts
-<details><summary><code>client.Payouts.<a href="/src/Square/Payouts/PayoutsClient.cs">ListAsync</a>(ListPayoutsRequest { ... }) -> Pager&lt;Payout&gt;</code></summary>
+<details><summary><code>client.Payouts.<a href="/src/Square/Payouts/PayoutsClient.cs">ListAsync</a>(ListPayoutsRequest { ... }) -> Pager<Payout></code></summary>
 <dl>
 <dd>
 
@@ -9182,7 +9187,7 @@ await client.Payouts.GetAsync(new GetPayoutsRequest { PayoutId = "payout_id" });
 </dl>
 </details>
 
-<details><summary><code>client.Payouts.<a href="/src/Square/Payouts/PayoutsClient.cs">ListEntriesAsync</a>(ListEntriesPayoutsRequest { ... }) -> Pager&lt;PayoutEntry&gt;</code></summary>
+<details><summary><code>client.Payouts.<a href="/src/Square/Payouts/PayoutsClient.cs">ListEntriesAsync</a>(ListEntriesPayoutsRequest { ... }) -> Pager<PayoutEntry></code></summary>
 <dl>
 <dd>
 
@@ -9246,7 +9251,7 @@ await client.Payouts.ListEntriesAsync(
 </details>
 
 ## Refunds
-<details><summary><code>client.Refunds.<a href="/src/Square/Refunds/RefundsClient.cs">ListAsync</a>(ListRefundsRequest { ... }) -> Pager&lt;PaymentRefund&gt;</code></summary>
+<details><summary><code>client.Refunds.<a href="/src/Square/Refunds/RefundsClient.cs">ListAsync</a>(ListRefundsRequest { ... }) -> Pager<PaymentRefund></code></summary>
 <dl>
 <dd>
 
@@ -10188,7 +10193,7 @@ await client.Subscriptions.CancelAsync(
 </dl>
 </details>
 
-<details><summary><code>client.Subscriptions.<a href="/src/Square/Subscriptions/SubscriptionsClient.cs">ListEventsAsync</a>(ListEventsSubscriptionsRequest { ... }) -> Pager&lt;SubscriptionEvent&gt;</code></summary>
+<details><summary><code>client.Subscriptions.<a href="/src/Square/Subscriptions/SubscriptionsClient.cs">ListEventsAsync</a>(ListEventsSubscriptionsRequest { ... }) -> Pager<SubscriptionEvent></code></summary>
 <dl>
 <dd>
 
@@ -11463,7 +11468,7 @@ await client.TransferOrders.CreateAsync(
 </dl>
 </details>
 
-<details><summary><code>client.TransferOrders.<a href="/src/Square/TransferOrders/TransferOrdersClient.cs">SearchAsync</a>(SearchTransferOrdersRequest { ... }) -> Pager&lt;TransferOrder&gt;</code></summary>
+<details><summary><code>client.TransferOrders.<a href="/src/Square/TransferOrders/TransferOrdersClient.cs">SearchAsync</a>(SearchTransferOrdersRequest { ... }) -> Pager<TransferOrder></code></summary>
 <dl>
 <dd>
 
@@ -12559,7 +12564,7 @@ await client.Reporting.LoadAsync(new LoadRequest());
 </details>
 
 ## Bookings CustomAttributeDefinitions
-<details><summary><code>client.Bookings.CustomAttributeDefinitions.<a href="/src/Square/Bookings/CustomAttributeDefinitions/CustomAttributeDefinitionsClient.cs">ListAsync</a>(ListCustomAttributeDefinitionsRequest { ... }) -> Pager&lt;CustomAttributeDefinition&gt;</code></summary>
+<details><summary><code>client.Bookings.CustomAttributeDefinitions.<a href="/src/Square/Bookings/CustomAttributeDefinitions/CustomAttributeDefinitionsClient.cs">ListAsync</a>(ListCustomAttributeDefinitionsRequest { ... }) -> Pager<CustomAttributeDefinition></code></summary>
 <dl>
 <dd>
 
@@ -13028,7 +13033,7 @@ await client.Bookings.CustomAttributes.BatchUpsertAsync(
 </dl>
 </details>
 
-<details><summary><code>client.Bookings.CustomAttributes.<a href="/src/Square/Bookings/CustomAttributes/CustomAttributesClient.cs">ListAsync</a>(ListCustomAttributesRequest { ... }) -> Pager&lt;CustomAttribute&gt;</code></summary>
+<details><summary><code>client.Bookings.CustomAttributes.<a href="/src/Square/Bookings/CustomAttributes/CustomAttributesClient.cs">ListAsync</a>(ListCustomAttributesRequest { ... }) -> Pager<CustomAttribute></code></summary>
 <dl>
 <dd>
 
@@ -13292,7 +13297,7 @@ await client.Bookings.CustomAttributes.DeleteAsync(
 </details>
 
 ## Bookings LocationProfiles
-<details><summary><code>client.Bookings.LocationProfiles.<a href="/src/Square/Bookings/LocationProfiles/LocationProfilesClient.cs">ListAsync</a>(ListLocationProfilesRequest { ... }) -> Pager&lt;LocationBookingProfile&gt;</code></summary>
+<details><summary><code>client.Bookings.LocationProfiles.<a href="/src/Square/Bookings/LocationProfiles/LocationProfilesClient.cs">ListAsync</a>(ListLocationProfilesRequest { ... }) -> Pager<LocationBookingProfile></code></summary>
 <dl>
 <dd>
 
@@ -13349,7 +13354,7 @@ await client.Bookings.LocationProfiles.ListAsync(
 </details>
 
 ## Bookings TeamMemberProfiles
-<details><summary><code>client.Bookings.TeamMemberProfiles.<a href="/src/Square/Bookings/TeamMemberProfiles/TeamMemberProfilesClient.cs">ListAsync</a>(ListTeamMemberProfilesRequest { ... }) -> Pager&lt;TeamMemberBookingProfile&gt;</code></summary>
+<details><summary><code>client.Bookings.TeamMemberProfiles.<a href="/src/Square/Bookings/TeamMemberProfiles/TeamMemberProfilesClient.cs">ListAsync</a>(ListTeamMemberProfilesRequest { ... }) -> Pager<TeamMemberBookingProfile></code></summary>
 <dl>
 <dd>
 
@@ -13468,7 +13473,7 @@ await client.Bookings.TeamMemberProfiles.GetAsync(
 </details>
 
 ## CashDrawers Shifts
-<details><summary><code>client.CashDrawers.Shifts.<a href="/src/Square/CashDrawers/Shifts/ShiftsClient.cs">ListAsync</a>(ListShiftsRequest { ... }) -> Pager&lt;CashDrawerShiftSummary&gt;</code></summary>
+<details><summary><code>client.CashDrawers.Shifts.<a href="/src/Square/CashDrawers/Shifts/ShiftsClient.cs">ListAsync</a>(ListShiftsRequest { ... }) -> Pager<CashDrawerShiftSummary></code></summary>
 <dl>
 <dd>
 
@@ -13594,7 +13599,7 @@ await client.CashDrawers.Shifts.GetAsync(
 </dl>
 </details>
 
-<details><summary><code>client.CashDrawers.Shifts.<a href="/src/Square/CashDrawers/Shifts/ShiftsClient.cs">ListEventsAsync</a>(ListEventsShiftsRequest { ... }) -> Pager&lt;CashDrawerShiftEvent&gt;</code></summary>
+<details><summary><code>client.CashDrawers.Shifts.<a href="/src/Square/CashDrawers/Shifts/ShiftsClient.cs">ListEventsAsync</a>(ListEventsShiftsRequest { ... }) -> Pager<CashDrawerShiftEvent></code></summary>
 <dl>
 <dd>
 
@@ -13974,7 +13979,7 @@ await client.Catalog.Object.DeleteAsync(new DeleteObjectRequest { ObjectId = "ob
 </details>
 
 ## Checkout PaymentLinks
-<details><summary><code>client.Checkout.PaymentLinks.<a href="/src/Square/Checkout/PaymentLinks/PaymentLinksClient.cs">ListAsync</a>(ListPaymentLinksRequest { ... }) -> Pager&lt;PaymentLink&gt;</code></summary>
+<details><summary><code>client.Checkout.PaymentLinks.<a href="/src/Square/Checkout/PaymentLinks/PaymentLinksClient.cs">ListAsync</a>(ListPaymentLinksRequest { ... }) -> Pager<PaymentLink></code></summary>
 <dl>
 <dd>
 
@@ -14270,7 +14275,7 @@ await client.Checkout.PaymentLinks.DeleteAsync(new DeletePaymentLinksRequest { I
 </details>
 
 ## Customers CustomAttributeDefinitions
-<details><summary><code>client.Customers.CustomAttributeDefinitions.<a href="/src/Square/Customers/CustomAttributeDefinitions/CustomAttributeDefinitionsClient.cs">ListAsync</a>(ListCustomAttributeDefinitionsRequest { ... }) -> Pager&lt;CustomAttributeDefinition&gt;</code></summary>
+<details><summary><code>client.Customers.CustomAttributeDefinitions.<a href="/src/Square/Customers/CustomAttributeDefinitions/CustomAttributeDefinitionsClient.cs">ListAsync</a>(ListCustomAttributeDefinitionsRequest { ... }) -> Pager<CustomAttributeDefinition></code></summary>
 <dl>
 <dd>
 
@@ -14745,7 +14750,7 @@ await client.Customers.CustomAttributeDefinitions.BatchUpsertAsync(
 </details>
 
 ## Customers Groups
-<details><summary><code>client.Customers.Groups.<a href="/src/Square/Customers/Groups/GroupsClient.cs">ListAsync</a>(ListGroupsRequest { ... }) -> Pager&lt;CustomerGroup&gt;</code></summary>
+<details><summary><code>client.Customers.Groups.<a href="/src/Square/Customers/Groups/GroupsClient.cs">ListAsync</a>(ListGroupsRequest { ... }) -> Pager<CustomerGroup></code></summary>
 <dl>
 <dd>
 
@@ -15144,7 +15149,7 @@ await client.Customers.Groups.RemoveAsync(
 </details>
 
 ## Customers Segments
-<details><summary><code>client.Customers.Segments.<a href="/src/Square/Customers/Segments/SegmentsClient.cs">ListAsync</a>(ListSegmentsRequest { ... }) -> Pager&lt;CustomerSegment&gt;</code></summary>
+<details><summary><code>client.Customers.Segments.<a href="/src/Square/Customers/Segments/SegmentsClient.cs">ListAsync</a>(ListSegmentsRequest { ... }) -> Pager<CustomerSegment></code></summary>
 <dl>
 <dd>
 
@@ -15384,7 +15389,7 @@ await client.Customers.Cards.DeleteAsync(
 </details>
 
 ## Customers CustomAttributes
-<details><summary><code>client.Customers.CustomAttributes.<a href="/src/Square/Customers/CustomAttributes/CustomAttributesClient.cs">ListAsync</a>(ListCustomAttributesRequest { ... }) -> Pager&lt;CustomAttribute&gt;</code></summary>
+<details><summary><code>client.Customers.CustomAttributes.<a href="/src/Square/Customers/CustomAttributes/CustomAttributesClient.cs">ListAsync</a>(ListCustomAttributesRequest { ... }) -> Pager<CustomAttribute></code></summary>
 <dl>
 <dd>
 
@@ -15656,7 +15661,7 @@ await client.Customers.CustomAttributes.DeleteAsync(
 </details>
 
 ## Devices Codes
-<details><summary><code>client.Devices.Codes.<a href="/src/Square/Devices/Codes/CodesClient.cs">ListAsync</a>(ListCodesRequest { ... }) -> Pager&lt;DeviceCode&gt;</code></summary>
+<details><summary><code>client.Devices.Codes.<a href="/src/Square/Devices/Codes/CodesClient.cs">ListAsync</a>(ListCodesRequest { ... }) -> Pager<DeviceCode></code></summary>
 <dl>
 <dd>
 
@@ -15839,7 +15844,7 @@ await client.Devices.Codes.GetAsync(new GetCodesRequest { Id = "id" });
 </details>
 
 ## Disputes Evidence
-<details><summary><code>client.Disputes.Evidence.<a href="/src/Square/Disputes/Evidence/EvidenceClient.cs">ListAsync</a>(ListEvidenceRequest { ... }) -> Pager&lt;DisputeEvidence&gt;</code></summary>
+<details><summary><code>client.Disputes.Evidence.<a href="/src/Square/Disputes/Evidence/EvidenceClient.cs">ListAsync</a>(ListEvidenceRequest { ... }) -> Pager<DisputeEvidence></code></summary>
 <dl>
 <dd>
 
@@ -16011,7 +16016,7 @@ await client.Disputes.Evidence.DeleteAsync(
 </details>
 
 ## GiftCards Activities
-<details><summary><code>client.GiftCards.Activities.<a href="/src/Square/GiftCards/Activities/ActivitiesClient.cs">ListAsync</a>(ListActivitiesRequest { ... }) -> Pager&lt;GiftCardActivity&gt;</code></summary>
+<details><summary><code>client.GiftCards.Activities.<a href="/src/Square/GiftCards/Activities/ActivitiesClient.cs">ListAsync</a>(ListActivitiesRequest { ... }) -> Pager<GiftCardActivity></code></summary>
 <dl>
 <dd>
 
@@ -16152,7 +16157,7 @@ await client.GiftCards.Activities.CreateAsync(
 </details>
 
 ## Labor BreakTypes
-<details><summary><code>client.Labor.BreakTypes.<a href="/src/Square/Labor/BreakTypes/BreakTypesClient.cs">ListAsync</a>(ListBreakTypesRequest { ... }) -> Pager&lt;BreakType&gt;</code></summary>
+<details><summary><code>client.Labor.BreakTypes.<a href="/src/Square/Labor/BreakTypes/BreakTypesClient.cs">ListAsync</a>(ListBreakTypesRequest { ... }) -> Pager<BreakType></code></summary>
 <dl>
 <dd>
 
@@ -16470,7 +16475,7 @@ await client.Labor.BreakTypes.DeleteAsync(new DeleteBreakTypesRequest { Id = "id
 </details>
 
 ## Labor EmployeeWages
-<details><summary><code>client.Labor.EmployeeWages.<a href="/src/Square/Labor/EmployeeWages/EmployeeWagesClient.cs">ListAsync</a>(ListEmployeeWagesRequest { ... }) -> Pager&lt;EmployeeWage&gt;</code></summary>
+<details><summary><code>client.Labor.EmployeeWages.<a href="/src/Square/Labor/EmployeeWages/EmployeeWagesClient.cs">ListAsync</a>(ListEmployeeWagesRequest { ... }) -> Pager<EmployeeWage></code></summary>
 <dl>
 <dd>
 
@@ -16974,7 +16979,7 @@ await client.Labor.Shifts.DeleteAsync(new DeleteShiftsRequest { Id = "id" });
 </details>
 
 ## Labor TeamMemberWages
-<details><summary><code>client.Labor.TeamMemberWages.<a href="/src/Square/Labor/TeamMemberWages/TeamMemberWagesClient.cs">ListAsync</a>(ListTeamMemberWagesRequest { ... }) -> Pager&lt;TeamMemberWage&gt;</code></summary>
+<details><summary><code>client.Labor.TeamMemberWages.<a href="/src/Square/Labor/TeamMemberWages/TeamMemberWagesClient.cs">ListAsync</a>(ListTeamMemberWagesRequest { ... }) -> Pager<TeamMemberWage></code></summary>
 <dl>
 <dd>
 
@@ -17090,7 +17095,7 @@ await client.Labor.TeamMemberWages.GetAsync(new GetTeamMemberWagesRequest { Id =
 </details>
 
 ## Labor WorkweekConfigs
-<details><summary><code>client.Labor.WorkweekConfigs.<a href="/src/Square/Labor/WorkweekConfigs/WorkweekConfigsClient.cs">ListAsync</a>(ListWorkweekConfigsRequest { ... }) -> Pager&lt;WorkweekConfig&gt;</code></summary>
+<details><summary><code>client.Labor.WorkweekConfigs.<a href="/src/Square/Labor/WorkweekConfigs/WorkweekConfigsClient.cs">ListAsync</a>(ListWorkweekConfigsRequest { ... }) -> Pager<WorkweekConfig></code></summary>
 <dl>
 <dd>
 
@@ -17212,7 +17217,7 @@ await client.Labor.WorkweekConfigs.GetAsync(
 </details>
 
 ## Locations CustomAttributeDefinitions
-<details><summary><code>client.Locations.CustomAttributeDefinitions.<a href="/src/Square/Locations/CustomAttributeDefinitions/CustomAttributeDefinitionsClient.cs">ListAsync</a>(ListCustomAttributeDefinitionsRequest { ... }) -> Pager&lt;CustomAttributeDefinition&gt;</code></summary>
+<details><summary><code>client.Locations.CustomAttributeDefinitions.<a href="/src/Square/Locations/CustomAttributeDefinitions/CustomAttributeDefinitionsClient.cs">ListAsync</a>(ListCustomAttributeDefinitionsRequest { ... }) -> Pager<CustomAttributeDefinition></code></summary>
 <dl>
 <dd>
 
@@ -17742,7 +17747,7 @@ await client.Locations.CustomAttributes.BatchUpsertAsync(
 </dl>
 </details>
 
-<details><summary><code>client.Locations.CustomAttributes.<a href="/src/Square/Locations/CustomAttributes/CustomAttributesClient.cs">ListAsync</a>(ListCustomAttributesRequest { ... }) -> Pager&lt;CustomAttribute&gt;</code></summary>
+<details><summary><code>client.Locations.CustomAttributes.<a href="/src/Square/Locations/CustomAttributes/CustomAttributesClient.cs">ListAsync</a>(ListCustomAttributesRequest { ... }) -> Pager<CustomAttribute></code></summary>
 <dl>
 <dd>
 
@@ -18970,7 +18975,7 @@ await client.Loyalty.Rewards.RedeemAsync(
 </details>
 
 ## Loyalty Programs Promotions
-<details><summary><code>client.Loyalty.Programs.Promotions.<a href="/src/Square/Loyalty/Programs/Promotions/PromotionsClient.cs">ListAsync</a>(ListPromotionsRequest { ... }) -> Pager&lt;LoyaltyPromotion&gt;</code></summary>
+<details><summary><code>client.Loyalty.Programs.Promotions.<a href="/src/Square/Loyalty/Programs/Promotions/PromotionsClient.cs">ListAsync</a>(ListPromotionsRequest { ... }) -> Pager<LoyaltyPromotion></code></summary>
 <dl>
 <dd>
 
@@ -19242,7 +19247,7 @@ await client.Loyalty.Programs.Promotions.CancelAsync(
 </details>
 
 ## Merchants CustomAttributeDefinitions
-<details><summary><code>client.Merchants.CustomAttributeDefinitions.<a href="/src/Square/Merchants/CustomAttributeDefinitions/CustomAttributeDefinitionsClient.cs">ListAsync</a>(ListCustomAttributeDefinitionsRequest { ... }) -> Pager&lt;CustomAttributeDefinition&gt;</code></summary>
+<details><summary><code>client.Merchants.CustomAttributeDefinitions.<a href="/src/Square/Merchants/CustomAttributeDefinitions/CustomAttributeDefinitionsClient.cs">ListAsync</a>(ListCustomAttributeDefinitionsRequest { ... }) -> Pager<CustomAttributeDefinition></code></summary>
 <dl>
 <dd>
 
@@ -19753,7 +19758,7 @@ await client.Merchants.CustomAttributes.BatchUpsertAsync(
 </dl>
 </details>
 
-<details><summary><code>client.Merchants.CustomAttributes.<a href="/src/Square/Merchants/CustomAttributes/CustomAttributesClient.cs">ListAsync</a>(ListCustomAttributesRequest { ... }) -> Pager&lt;CustomAttribute&gt;</code></summary>
+<details><summary><code>client.Merchants.CustomAttributes.<a href="/src/Square/Merchants/CustomAttributes/CustomAttributesClient.cs">ListAsync</a>(ListCustomAttributesRequest { ... }) -> Pager<CustomAttribute></code></summary>
 <dl>
 <dd>
 
@@ -20016,7 +20021,7 @@ await client.Merchants.CustomAttributes.DeleteAsync(
 </details>
 
 ## Orders CustomAttributeDefinitions
-<details><summary><code>client.Orders.CustomAttributeDefinitions.<a href="/src/Square/Orders/CustomAttributeDefinitions/CustomAttributeDefinitionsClient.cs">ListAsync</a>(ListCustomAttributeDefinitionsRequest { ... }) -> Pager&lt;CustomAttributeDefinition&gt;</code></summary>
+<details><summary><code>client.Orders.CustomAttributeDefinitions.<a href="/src/Square/Orders/CustomAttributeDefinitions/CustomAttributeDefinitionsClient.cs">ListAsync</a>(ListCustomAttributeDefinitionsRequest { ... }) -> Pager<CustomAttributeDefinition></code></summary>
 <dl>
 <dd>
 
@@ -20549,7 +20554,7 @@ await client.Orders.CustomAttributes.BatchUpsertAsync(
 </dl>
 </details>
 
-<details><summary><code>client.Orders.CustomAttributes.<a href="/src/Square/Orders/CustomAttributes/CustomAttributesClient.cs">ListAsync</a>(ListCustomAttributesRequest { ... }) -> Pager&lt;CustomAttribute&gt;</code></summary>
+<details><summary><code>client.Orders.CustomAttributes.<a href="/src/Square/Orders/CustomAttributes/CustomAttributesClient.cs">ListAsync</a>(ListCustomAttributesRequest { ... }) -> Pager<CustomAttribute></code></summary>
 <dl>
 <dd>
 
@@ -21764,7 +21769,7 @@ await client.Webhooks.EventTypes.ListAsync(
 </details>
 
 ## Webhooks Subscriptions
-<details><summary><code>client.Webhooks.Subscriptions.<a href="/src/Square/Webhooks/Subscriptions/SubscriptionsClient.cs">ListAsync</a>(ListSubscriptionsRequest { ... }) -> Pager&lt;WebhookSubscription&gt;</code></summary>
+<details><summary><code>client.Webhooks.Subscriptions.<a href="/src/Square/Webhooks/Subscriptions/SubscriptionsClient.cs">ListAsync</a>(ListSubscriptionsRequest { ... }) -> Pager<WebhookSubscription></code></summary>
 <dl>
 <dd>
 

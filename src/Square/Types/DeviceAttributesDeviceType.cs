@@ -9,7 +9,17 @@ public readonly record struct DeviceAttributesDeviceType : IStringEnum
 {
     public static readonly DeviceAttributesDeviceType Terminal = new(Values.Terminal);
 
+    public static readonly DeviceAttributesDeviceType Register = new(Values.Register);
+
+    public static readonly DeviceAttributesDeviceType Ios = new(Values.Ios);
+
+    public static readonly DeviceAttributesDeviceType Android = new(Values.Android);
+
     public static readonly DeviceAttributesDeviceType Handheld = new(Values.Handheld);
+
+    public static readonly DeviceAttributesDeviceType Kiosk = new(Values.Kiosk);
+
+    public static readonly DeviceAttributesDeviceType SoloStation = new(Values.SoloStation);
 
     public DeviceAttributesDeviceType(string value)
     {
@@ -60,6 +70,16 @@ public readonly record struct DeviceAttributesDeviceType : IStringEnum
     {
         public const string Terminal = "TERMINAL";
 
+        public const string Register = "REGISTER";
+
+        public const string Ios = "IOS";
+
+        public const string Android = "ANDROID";
+
         public const string Handheld = "HANDHELD";
+
+        public const string Kiosk = "KIOSK";
+
+        public const string SoloStation = "SOLO_STATION";
     }
 }
