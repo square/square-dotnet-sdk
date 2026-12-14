@@ -16,7 +16,7 @@ public record DeviceComponentDetailsApplicationDetails : IJsonOnDeserialized
     /// See [ApplicationType](#type-applicationtype) for possible values
     /// </summary>
     [JsonPropertyName("application_type")]
-    public string? ApplicationType { get; set; }
+    public ApplicationType? ApplicationType { get; set; }
 
     /// <summary>
     /// The version of the application.

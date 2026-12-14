@@ -15,6 +15,6 @@
     "inline-path-parameters": true,
     "use-discriminated-unions": true
   },
-  "originGitCommit": "2e6eeaa128a1cfb820d04cb151d24c94e3c27c76",
-  "sdkVersion": "47.1.0"
+  "originGitCommit": "18aac491b15f9fde4f06158fcf18d5f1af4f28e4",
+  "sdkVersion": "48.0.0"
 }
